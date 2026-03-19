@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pet Summit 2026 — Travel Hub</title>
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #243356;
+    --cream: #f5f0e8;
+    --copper: #c67f4e;
+    --copper-light: #d4985f;
+    --white: #ffffff;
+    --gray-100: #f7f7f8;
+    --gray-200: #e8e8ec;
+    --gray-400: #9898a0;
+    --gray-600: #5c5c66;
+    --green: #2d8a56;
+    --blue: #3478f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-100);
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 100px;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 48px 20px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -10%;
+    width: 120%;
+    height: 60px;
+    background: var(--gray-100);
+    border-radius: 50% 50% 0 0;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--copper-light);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+  }
+
+  /* Nav tabs */
+  .nav {
+    display: flex;
+    gap: 6px;
+    padding: 8px 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--gray-100);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn.active {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  /* Sections */
+  .section { display: none; padding: 8px 16px 20px; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .card-subtitle {
+    font-size: 13px;
+    color: var(--gray-600);
+    margin-bottom: 12px;
+  }
+
+  /* Flight card */
+  .flight-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0;
+  }
+  .flight-city {
+    text-align: center;
+  }
+  .flight-code {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+  }
+  .flight-time {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-top: 2px;
+  }
+  .flight-name {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-top: 1px;
+  }
+  .flight-line {
+    flex: 1;
+    margin: 0 16px;
+    position: relative;
+    height: 2px;
+    background: var(--gray-200);
+  }
+  .flight-line::before {
+    content: '✈';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    color: var(--copper);
+  }
+  .flight-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-top: 1px solid var(--gray-100);
+    font-size: 13px;
+  }
+  .flight-detail-row .label { color: var(--gray-400); }
+  .flight-detail-row .value { font-weight: 600; }
+
+  /* Conf code */
+  .conf-code {
+    display: inline-block;
+    background: var(--cream);
+    border: 1.5px dashed var(--copper);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'SF Mono', 'Menlo', monospace;
+    letter-spacing: 3px;
+    color: var(--navy);
+    margin-top: 4px;
+  }
+
+  /* Hotel card */
+  .hotel-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .hotel-dates {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin: 4px 0 14px;
+  }
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .hotel-stat {
+    background: var(--gray-100);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .hotel-stat .label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 600;
+  }
+  .hotel-stat .value {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 2px;
+    color: var(--navy);
+  }
+
+  /* Schedule */
+  .day-header {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--copper);
+    padding: 16px 0 8px;
+  }
+  .sched-item {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .sched-time {
+    min-width: 58px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .sched-time .time {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .sched-time .ampm {
+    font-size: 11px;
+    color: var(--gray-400);
+    font-weight: 600;
+  }
+  .sched-divider {
+    width: 3px;
+    background: var(--copper);
+    border-radius: 2px;
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+  .sched-divider.blue { background: var(--blue); }
+  .sched-divider.green { background: var(--green); }
+  .sched-content .sched-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .sched-content .sched-loc {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 2px;
+  }
+  .sched-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+  .sched-badge.flight { background: #eef4ff; color: var(--blue); }
+  .sched-badge.dinner { background: #fef3e8; color: var(--copper); }
+  .sched-badge.session { background: #e8f5ee; color: var(--green); }
+
+  /* Team */
+  .team-member {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .team-member:last-child { border-bottom: none; }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .team-name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .team-role {
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  /* Speaker prep */
+  .checklist-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gray-100);
+    align-items: flex-start;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .checklist-text {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  /* Quick actions */
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .action-btn:active {
+    transform: scale(0.98);
+    background: var(--gray-100);
+  }
+  .action-icon {
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Utility */
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .text-copper { color: var(--copper); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">S&A Travel Hub</div>
+  <h1>Pet Summit &amp; GPE 2026</h1>
+  <div class="header-sub">Orlando, FL &middot; Mar 24–26, 2026</div>
+</div>
+
+<div class="nav" id="nav">
+  <button class="nav-btn active" data-tab="overview">Overview</button>
+  <button class="nav-btn" data-tab="flights">Flights</button>
+  <button class="nav-btn" data-tab="hotel">Hotel</button>
+  <button class="nav-btn" data-tab="schedule">Schedule</button>
+  <button class="nav-btn" data-tab="speaker">Speaker Prep</button>
+  <button class="nav-btn" data-tab="team">Team</button>
+</div>
+
+<!-- OVERVIEW -->
+<div class="section active" id="overview">
+  <div class="card">
+    <div class="card-label">Next Up</div>
+    <div class="card-title">Fly to Orlando</div>
+    <div class="card-subtitle">Tuesday, March 24 &middot; Departs 10:55 AM from MCI</div>
+    <div style="font-size:13px;color:var(--gray-600);">Southwest WN 1189 &middot; Arrives 2:40 PM</div>
+    <div style="margin-top:10px;">
+      <span class="conf-code">BSW5XQ</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Hotel</div>
+    <div class="hotel-name">Hilton Orlando</div>
+    <div class="hotel-dates">Check in Mar 24 &middot; Check out Mar 26 &middot; 2 nights</div>
+    <div style="font-size:13px;">Conf #<strong>3431745995</strong> &middot; Standard Room</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Your Session</div>
+    <div class="card-title" style="font-size:15px;line-height:1.35;">Humanizing AI: Storytelling With Generative Tools That Drive Pet Brand Loyalty</div>
+    <div class="card-subtitle">Presenting with Kerry Johnson</div>
+    <div style="font-size:12px;color:var(--gray-400);">Arrive 15 min early &middot; AV tech onsite &middot; Mic options available</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Quick Links</div>
+    <a href="https://thepetsummit.com" class="action-btn" target="_blank">
+      <div class="action-icon" style="background:#eef4ff;">🐾</div>
+      Pet Summit Website
+    </a>
+    <a href="https://www.southwest.com" class="action-btn" target="_blank">
+      <div class="action-icon" style="background:#fef3e8;">✈️</div>
+      Southwest Check-in
+    </a>
+    <a href="https://www.hilton.com" class="action-btn" target="_blank">
+      <div class="action-icon" style="background:#e8f5ee;">🏨</div>
+      Hilton Orlando
+    </a>
+  </div>
+</div>
+
+<!-- FLIGHTS -->
+<div class="section" id="flights">
+  <div class="card">
+    <div class="card-label">Outbound &middot; Tue Mar 24</div>
+    <div class="flight-route">
+      <div class="flight-city">
+        <div class="flight-code">MCI</div>
+        <div class="flight-time">10:55 AM</div>
+        <div class="flight-name">Kansas City</div>
+      </div>
+      <div class="flight-line"></div>
+      <div class="flight-city">
+        <div class="flight-code">MCO</div>
+        <div class="flight-time">2:40 PM</div>
+        <div class="flight-name">Orlando</div>
+      </div>
+    </div>
+    <div class="flight-detail-row"><span class="label">Airline</span><span class="value">Southwest Airlines</span></div>
+    <div class="flight-detail-row"><span class="label">Flight</span><span class="value">WN 1189</span></div>
+    <div class="flight-detail-row"><span class="label">Duration</span><span class="value">2h 45m nonstop</span></div>
+    <div class="flight-detail-row"><span class="label">Class</span><span class="value">Economy</span></div>
+    <div class="flight-detail-row"><span class="label">Confirmation</span><span class="value" style="font-family:monospace;letter-spacing:2px;">BSW5XQ</span></div>
+    <div class="flight-detail-row"><span class="label">Booking Ref</span><span class="value" style="font-family:monospace;">SYJJIM</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Return &middot; Thu Mar 26</div>
+    <div class="flight-route">
+      <div class="flight-city">
+        <div class="flight-code">MCO</div>
+        <div class="flight-time">6:30 PM</div>
+        <div class="flight-name">Orlando</div>
+      </div>
+      <div class="flight-line"></div>
+      <div class="flight-city">
+        <div class="flight-code">MCI</div>
+        <div class="flight-time">8:45 PM</div>
+        <div class="flight-name">Kansas City</div>
+      </div>
+    </div>
+    <div class="flight-detail-row"><span class="label">Airline</span><span class="value">Southwest Airlines</span></div>
+    <div class="flight-detail-row"><span class="label">Flight</span><span class="value">WN 4620</span></div>
+    <div class="flight-detail-row"><span class="label">Duration</span><span class="value">3h 15m nonstop</span></div>
+    <div class="flight-detail-row"><span class="label">Class</span><span class="value">Economy</span></div>
+    <div class="flight-detail-row"><span class="label">Confirmation</span><span class="value" style="font-family:monospace;letter-spacing:2px;">BSW5XQ</span></div>
+  </div>
+</div>
+
+<!-- HOTEL -->
+<div class="section" id="hotel">
+  <div class="card">
+    <div class="card-label">Your Stay</div>
+    <div class="hotel-name">Hilton Orlando</div>
+    <div class="hotel-dates">6001 Destination Pkwy, Orlando, FL 32819</div>
+    <div class="hotel-grid">
+      <div class="hotel-stat">
+        <div class="label">Check In</div>
+        <div class="value">Mar 24</div>
+      </div>
+      <div class="hotel-stat">
+        <div class="label">Check Out</div>
+        <div class="value">Mar 26</div>
+      </div>
+      <div class="hotel-stat">
+        <div class="label">Room Type</div>
+        <div class="value">Standard</div>
+      </div>
+      <div class="hotel-stat">
+        <div class="label">Nights</div>
+        <div class="value">2</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <div class="card-label">Confirmation Number</div>
+      <span class="conf-code">3431745995</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-label">Good to Know</div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Team dinner Tuesday night at <strong>Trabucco</strong> (inside the Hilton), 5:45 PM</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Same hotel as the rest of the S&A team</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Pet Summit sessions held at the convention center adjacent to the Hilton</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="section" id="schedule">
+  <div class="day-header">Tuesday, March 24</div>
+
+  <div class="sched-item">
+    <div class="sched-time"><span class="time">10:55</span> <span class="ampm">AM</span></div>
+    <div class="sched-divider blue"></div>
+    <div class="sched-content">
+      <div class="sched-title">Depart Kansas City (MCI)</div>
+      <div class="sched-loc">Southwest WN 1189</div>
+      <span class="sched-badge flight">Flight</span>
+    </div>
+  </div>
+
+  <div class="sched-item">
+    <div class="sched-time"><span class="time">2:40</span> <span class="ampm">PM</span></div>
+    <div class="sched-divider blue"></div>
+    <div class="sched-content">
+      <div class="sched-title">Arrive Orlando (MCO)</div>
+      <div class="sched-loc">Pick up bags, head to Hilton</div>
+      <span class="sched-badge flight">Flight</span>
+    </div>
+  </div>
+
+  <div class="sched-item">
+    <div class="sched-time"><span class="time">5:45</span> <span class="ampm">PM</span></div>
+    <div class="sched-divider" style="background:var(--copper)"></div>
+    <div class="sched-content">
+      <div class="sched-title">S&A Team Dinner</div>
+      <div class="sched-loc">Trabucco — at the Hilton</div>
+      <span class="sched-badge dinner">Dinner</span>
+    </div>
+  </div>
+
+  <div class="day-header">Wednesday, March 25</div>
+
+  <div class="sched-item">
+    <div class="sched-time"><span class="time">All</span> <span class="ampm">Day</span></div>
+    <div class="sched-divider green"></div>
+    <div class="sched-content">
+      <div class="sched-title">Pet Summit &amp; Global Pet Expo</div>
+      <div class="sched-loc">Orlando Convention Center / Hilton</div>
+      <span class="sched-badge session">Event</span>
+    </div>
+  </div>
+
+  <div class="day-header">Thursday, March 26</div>
+
+  <div class="sched-item">
+    <div class="sched-time"><span class="time">Day</span> <span class="ampm"></span></div>
+    <div class="sched-divider green"></div>
+    <div class="sched-content">
+      <div class="sched-title">Pet Summit &amp; Global Pet Expo</div>
+      <div class="sched-loc">Orlando Convention Center / Hilton</div>
+      <span class="sched-badge session">Event</span>
+    </div>
+  </div>
+
+  <div class="sched-item">
+    <div class="sched-time"><span class="time">6:30</span> <span class="ampm">PM</span></div>
+    <div class="sched-divider blue"></div>
+    <div class="sched-content">
+      <div class="sched-title">Depart Orlando (MCO)</div>
+      <div class="sched-loc">Southwest WN 4620 → MCI 8:45 PM</div>
+      <span class="sched-badge flight">Flight</span>
+    </div>
+  </div>
+
+  <div class="card mt-12" style="background:var(--cream); border:1.5px solid var(--copper);">
+    <div style="font-size:12px;font-weight:700;color:var(--copper);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Note</div>
+    <div style="font-size:13px;line-height:1.5;color:var(--navy);">
+      Brenda shared a Run of Show spreadsheet (ROS_GPE 2026.xlsx) with the detailed session-by-session schedule. Check Teams for the latest version.
+    </div>
+  </div>
+</div>
+
+<!-- SPEAKER PREP -->
+<div class="section" id="speaker">
+  <div class="card">
+    <div class="card-label">Your Session</div>
+    <div class="card-title" style="font-size:16px;line-height:1.35;">Humanizing AI: Storytelling With Generative Tools That Drive Pet Brand Loyalty</div>
+    <div class="card-subtitle">Co-presenting with Kerry Johnson</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Speaker Checklist</div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Bring your presentation directly to the session room</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">!</div>
+      <div class="checklist-text"><strong>Arrive 15 minutes early</strong> for setup and final checks</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Dedicated AV technician in the room to help you</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Confidence monitor available</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Choice of handheld or lavalier microphone</div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div class="checklist-text">Social media speaker templates available to promote your session</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Presentation Deck</div>
+    <div style="font-size:14px;line-height:1.5;">
+      Kerry shared the deck <strong>Future-Proofing-Brand-Discoverability.pptx</strong> on SharePoint. Check Teams chat for the latest link.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Badge Info</div>
+    <div style="font-size:14px;line-height:1.5;">
+      Badge confirmation emails should arrive shortly if you haven't received one yet. Contact Samantha Hudak at Pet Summit with any questions.
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="section" id="team">
+  <div class="card">
+    <div class="card-label">S&A Team at GPE</div>
+    <div class="team-member">
+      <div class="avatar">BA</div>
+      <div>
+        <div class="team-name">Brenda Andresen</div>
+        <div class="team-role">Flies out Mon 3/23 &middot; SW #1292/1471 &middot; Hilton Conf #3430078557</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="avatar">PS</div>
+      <div>
+        <div class="team-name">Patrick Sweet</div>
+        <div class="team-role">Same flight as you (WN 1189) &middot; Hilton Conf #3425329023</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="avatar">CM</div>
+      <div>
+        <div class="team-name">Chad Martin</div>
+        <div class="team-role">Same flight as you (WN 1189) &middot; Hilton Conf #3430200779</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="avatar">KJ</div>
+      <div>
+        <div class="team-name">Kerry Johnson</div>
+        <div class="team-role">Same flight as you (WN 1189) &middot; Hilton Conf #3426392321 &middot; Co-presenter</div>
+      </div>
+    </div>
+    <div class="team-member">
+      <div class="avatar" style="background:var(--copper);">DC</div>
+      <div>
+        <div class="team-name">Derek Colling</div>
+        <div class="team-role">That's you &middot; Hilton Conf #3431745995</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Key Contact</div>
+    <div style="font-size:14px;">
+      <strong>Melissa DePratt</strong> — Operations Director<br>
+      <span style="color:var(--gray-600);">Travel questions: (913) 952-0125</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
